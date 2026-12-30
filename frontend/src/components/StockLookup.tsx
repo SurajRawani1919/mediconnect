@@ -1,17 +1,18 @@
 import { Search } from "lucide-react";
-import { useId, useState } from "react";
+import { useId } from "react";
 import { Link } from "react-router";
 import { useApi } from "../lib/api";
 import { count } from "../lib/format";
 import type { Pharmacy, PublicMedicine } from "../lib/types";
+import { MedicinePicture } from "./MedicinePicture";
 import { Loaded, StatusChip, StockMeter } from "./ui";
 
 const EXAMPLES = ["Paracetamol", "Metformin", "Insulin glargine"];
 
 /** The product doing its one job: name a medicine, see which pharmacy has it. */
-export function StockLookup() {
+export function StockLookup({ query, setQuery }: { query: string; setQuery: (q: string) => void }) {
   const medicines = useApi<PublicMedicine[]>("/public/medicines"), pharmacies = useApi<Pharmacy[]>("/public/pharmacies");
-  const [query, setQuery] = useState("Paracetamol"), id = useId(), q = query.trim().toLowerCase();
+  const id = useId(), q = query.trim().toLowerCase();
   const both = { data: medicines.data && pharmacies.data ? { m: medicines.data, p: pharmacies.data } : undefined, error: medicines.error ?? pharmacies.error, reload: () => { medicines.reload(); pharmacies.reload(); } };
 
   return (
@@ -32,7 +33,7 @@ export function StockLookup() {
           const rows = p.map((x) => ({ p: x, a: match.availability.find((a) => a.pharmacy_id === x.id) })).sort((a, b) => rank[a.a?.status ?? "none"] - rank[b.a?.status ?? "none"] || (b.a?.quantity ?? 0) - (a.a?.quantity ?? 0));
           return (
             <>
-              <p><strong className="font-semibold">{match.name}</strong> <span className="text-ink-2">{match.form}</span></p>
+              <div className="flex items-center gap-4"><MedicinePicture medicine={match} className="size-20" /><p><strong className="block text-lg font-semibold">{match.name}</strong> <span className="text-ink-2">{match.form}</span></p></div>
               <ul className="mt-3 divide-y divide-rule">
                 {rows.slice(0, 5).map(({ p: x, a }) => (
                   <li key={x.id} className="grid grid-cols-[1fr_auto] items-center gap-x-5 gap-y-1.5 py-2.5">

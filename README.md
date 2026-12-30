@@ -65,7 +65,8 @@ frontend/src/           React 19, Vite, TypeScript, Tailwind CSS 4, React Router
   lib/api.ts            one client, two back ends: HTTP or the in-browser demo
   components/           table, form, dialog, charts, QR label
   pages/public, app     the website and the dashboard
-frontend/design/        source of the interactive shelf drawing
+frontend/src/three/     3D medicine models and the live hero stage
+frontend/design/        shelf drawing source, and the script that renders medicine pictures
 ```
 
 Security notes:
@@ -81,7 +82,7 @@ Security notes:
 
 ```sh
 cd backend && pytest                                     # SQLite; set DATABASE_URL to a *test* database for PostgreSQL
-cd frontend && node e2e/flows.mjs http://localhost:5173/ # 14 workflows in Edge, against freshly seeded data
+cd frontend && node e2e/flows.mjs http://localhost:5173/ # 15 workflows in Edge, against freshly seeded data
 ```
 
 `BROWSER_CHANNEL=chrome` runs the browser tests in Chrome.
@@ -96,4 +97,4 @@ cd frontend && npm run build:demo   # then push dist/ to the gh-pages branch
 
 ## Credits
 
-Design direction from Hallmark's "Dose" theme, retuned. Final visual audit with [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0). The shelf drawing uses the engine of `@lucasmarkes/hairline`. Fonts: Schibsted Grotesk, Instrument Sans and DM Mono (SIL OFL). Icons: Lucide (ISC).
+Design direction from Hallmark's "Dose" theme, retuned. Final visual audit with [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky (CC BY 4.0). The shelf drawing uses the engine of `@lucasmarkes/hairline`. The home page follows a product-carousel reel the owner chose as a reference. The medicines are original 3D models built with [three.js](https://threejs.org) (MIT), because the brands are invented and real packaging would mislabel them; `node design/render-medicines.mjs` renders the catalogue pictures from the same models. Fonts: Schibsted Grotesk, Instrument Sans, Anton, Source Serif 4 and DM Mono (SIL OFL). Icons: Lucide (ISC).

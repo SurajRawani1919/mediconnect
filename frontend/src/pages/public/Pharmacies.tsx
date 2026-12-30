@@ -27,7 +27,7 @@ export function Pharmacies() {
   const set = (k: string, v: string) => setParams((old) => { const n = new URLSearchParams(old); if (v) n.set(k, v); else n.delete(k); return n; }, { replace: true });
   return (
     <>
-      <PageHead title="Pharmacies">Five fictional stores around Noida, Greater Noida and Ghaziabad, each with a public page.</PageHead>
+      <PageHead world={1} art={1} title="Pharmacies">Five fictional stores around Noida, Greater Noida and Ghaziabad, each with a public page.</PageHead>
       <div className="wrap pb-24">
         <Loaded from={list}>{(all) => {
           const cities = [...new Set(all.map((p) => p.city))].sort();

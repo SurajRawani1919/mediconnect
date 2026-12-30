@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Render medicines</title><canvas id="c" width="900" height="900"></canvas>
+<script type="module">
+import "@fontsource-variable/schibsted-grotesk";
+import { PerspectiveCamera, Scene } from "three";
+import { serving, free } from "/src/three/models.ts"; import { studio } from "/src/three/light.ts"; import { packOf } from "/src/lib/packs.ts";
+import seed from "../../shared/seed.json";
+await Promise.all([500, 700, 800].map((w) => document.fonts.load(`${w} 40px "Schibsted Grotesk Variable"`)));
+const c = document.getElementById("c"), scene = new Scene(), { gl } = studio(c, scene, true), cam = new PerspectiveCamera(24, 1, 0.1, 50);
+gl.setPixelRatio(1); gl.setSize(900, 900, false); cam.position.set(0, 3.9, 7.4); cam.lookAt(0, 0.62, 0);
+window.ids = seed.medicines.map((m) => m.id);
+window.shoot = (id) => { const o = serving(packOf(seed.medicines.find((m) => m.id === id))); o.rotation.y = -0.12; scene.add(o); gl.render(scene, cam); const u = c.toDataURL("image/webp", 0.86); scene.remove(o); free(o); return u; };
+window.ready = true;
+</script>

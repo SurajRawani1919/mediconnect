@@ -25,7 +25,7 @@ export function Features() {
   useTitle("Features");
   return (
     <>
-      <PageHead title="What each person gets out of it">The same stock record, shown three ways.</PageHead>
+      <PageHead world={3} art={15} title="What each person gets out of it">The same stock record, shown three ways.</PageHead>
       <div className="wrap">
         {GROUPS.map(([title, line, items]) => (
           <section key={title} className="grid gap-x-16 gap-y-8 border-t border-field py-14 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">

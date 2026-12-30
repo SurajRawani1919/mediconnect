@@ -15,7 +15,7 @@ export function Contact() {
   const [sent, setSent] = useState(false);
   return (
     <>
-      <PageHead title="Ask about the demo">{IS_DEMO ? "This copy runs in your browser. A message here goes to the demo’s own inbox, which you can open as the super admin." : "Messages go to the super admin’s inbox in the dashboard."}</PageHead>
+      <PageHead world={6} art={23} title="Ask about the demo">{IS_DEMO ? "This copy runs in your browser. A message here goes to the demo’s own inbox, which you can open as the super admin." : "Messages go to the super admin’s inbox in the dashboard."}</PageHead>
       <div className="wrap grid gap-x-20 gap-y-14 pb-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <section aria-label="Send a message">
           {sent ? <div role="status" className="rounded-[14px] bg-accent-soft p-8"><h2 className="h-item">Your message is in the inbox</h2><p className="mt-2 text-ink-2">{IS_DEMO ? "It was saved in this browser only. Sign in as the super admin and open Messages to read it." : "The super admin can read it under Messages."}</p><button className="btn btn-plain mt-5" onClick={() => setSent(false)}>Write another</button></div>

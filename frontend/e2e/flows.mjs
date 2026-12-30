@@ -40,6 +40,17 @@ const queue = [
     await go("pharmacies/not-a-pharmacy");
     await page.getByText("No pharmacy at this address").waitFor();
   }),
+  () => flow("visitor turns the tray and carries a medicine to the counter", async ({ page, go }) => {
+    await go("");
+    await page.locator(".hero-canvas.opacity-100").waitFor({ state: "attached" }); // the 3D stage is live
+    await page.getByRole("button", { name: "Pause motion" }).click();
+    await page.getByRole("button", { name: "Insulin", exact: true }).click();
+    await page.getByRole("heading", { level: 1, name: "Reorder before it runs out" }).waitFor();
+    await page.mouse.move(680, 420); await page.mouse.down(); await page.mouse.move(200, 420, { steps: 8 }); await page.mouse.up();
+    await page.getByRole("heading", { level: 1, name: "Check before you walk" }).waitFor();
+    await page.getByRole("button", { name: "Find salbutamol" }).click();
+    await page.getByRole("region", { name: "Check stock" }).getByText("Salbunova Inhaler").waitFor();
+  }),
   () => flow("visitor searches, filters and sorts the catalogue", async ({ page, go }) => {
     await go("medicines?category=Diabetes");
     await page.getByText("1 to 4 of 4").waitFor();
