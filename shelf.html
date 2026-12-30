@@ -48,7 +48,7 @@
   #rules { margin: 6px 0 0; line-height: 1.6; }
   #error { margin: 12px 0 0; padding-left: 10px; border-left: 1px solid var(--ink); }
 </style>
-<style>/* embedded: the drawing only */ body{padding:0;overflow:hidden} main{max-width:none} .plate{border:0;border-radius:0} .controls,#means,#rules,#name,#read{display:none}</style>
+<style>/* embedded: the drawing only */ body{padding:0;overflow:hidden} main{max-width:none} .plate{border:0;border-radius:0} .controls{position:absolute;right:12px;bottom:12px;margin:0;padding:0;border:0;background:none} .controls>*:not(#play){display:none!important} #play{display:grid;place-items:center;min-width:64px;min-height:44px;border:1px solid;border-radius:10px;background:none;color:inherit;font-size:14px;cursor:pointer} #play[aria-pressed=true]{font-size:0} #play[aria-pressed=true]::after{content:"pause";font-size:14px} #means,#rules,#name,#read{display:none}</style>
 </head>
 <body>
 <main>
